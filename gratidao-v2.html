@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gratidão: entenda e pratique</title>
+<meta name="claude:search" content="Ferramenta em português sobre o poder da gratidão, em tons de terracota, creme e verde oliva com flores decorativas. Tem cartões explicativos, afirmações de gratidão para ouvir e repetir, exercício guiado de respiração e diário salvo no navegador. Parecida com um app de diário de gratidão e meditação.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Nunito+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6ecda;--surface:#fffaf0;--ink:#3b3a22;--muted:#6d6a4c;--terra:#b4532f;--olive:#5c6428;--line:#e2d3b5;--btn:#b4532f;--btn-t:#fff;--petal:#c4613f;--core:#f1c98b;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#232715;--surface:#2f3320;--ink:#f3e8d2;--muted:#c3bb9b;--terra:#e0825f;--olive:#b3be6b;--line:#474c2d;--btn:#d9794f;--btn-t:#1f2211;--petal:#d9794f;--core:#f1c98b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#232715;--surface:#2f3320;--ink:#f3e8d2;--muted:#c3bb9b;--terra:#e0825f;--olive:#b3be6b;--line:#474c2d;--btn:#d9794f;--btn-t:#1f2211;--petal:#d9794f;--core:#f1c98b;color-scheme:dark}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:17px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.2;margin:0 0 .5em;color:var(--olive)}
+main{position:relative;max-width:640px;margin:0 auto;padding:0 20px 90px}
+svg.fl{display:block;color:var(--petal)}
+.corner{position:absolute;pointer-events:none}
+.c1{top:-26px;left:-34px;width:120px;transform:rotate(-12deg)}
+.c2{top:30px;right:-30px;width:90px;transform:rotate(20deg);color:var(--olive)}
+.c3{bottom:-10px;left:-24px;width:100px;transform:rotate(10deg)}
+.c4{bottom:20px;right:-30px;width:130px;transform:rotate(-8deg)}
+.sprig{width:130px;height:36px;color:var(--olive)}
+.hero{text-align:center;padding:48px 0 8px;position:relative}
+.hero h1{font-size:2.3rem;color:var(--terra)}
+.hero p.lead{color:var(--muted);max-width:30em;margin:0 auto 16px}
+.divider{display:flex;justify-content:center;align-items:center;gap:6px;margin:6px 0}
+.divider .fl{width:34px}
+.divider .sprig:first-child{transform:scaleX(-1)}
+button{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:10px 18px;background:var(--btn);color:var(--btn-t);font-weight:600}
+button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--olive);outline-offset:2px}
+.audio{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
+.audio label,.opts label{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:.9rem}
+.hint{background:color-mix(in srgb,var(--terra) 16%,transparent);padding:10px 14px;border-radius:12px;font-size:.9rem;margin:12px 0}
+nav{display:flex;gap:2px;margin:22px 0;border-bottom:1.5px solid var(--line);overflow-x:auto}
+nav button{background:none;color:var(--muted);border-radius:0;padding:10px 12px;border-bottom:3px solid transparent;margin-bottom:-1.5px;white-space:nowrap}
+nav button[aria-selected="true"]{color:var(--ink);border-color:var(--terra)}
+section[hidden]{display:none}
+.card{background:var(--surface);border:1.5px solid var(--line);border-radius:20px;padding:18px 20px;margin-bottom:14px}
+.card h3{font-size:1.2rem;margin-bottom:.3em}
+.card p{margin:.2em 0 .8em}
+.listen{font-size:.88rem;padding:6px 14px}
+.note{color:var(--muted);font-size:.88rem}
+.phrase{text-align:center;padding:26px 18px}
+.phrase .fl{width:46px;margin:0 auto 10px}
+.phrase .txt{font-family:Fraunces,Georgia,serif;font-size:1.65rem;line-height:1.3;color:var(--terra);min-height:4.2em;display:grid;place-items:center}
+.count{color:var(--muted);font-size:.9rem;margin-top:8px}
+.ctrl{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.opts{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-bottom:14px}
+select{font:inherit;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:4px 8px}
+.steps{display:flex;gap:6px;margin-bottom:18px}
+.steps i{flex:1;height:5px;border-radius:3px;background:var(--line)}
+.steps i.on{background:var(--terra)}
+.breath{width:150px;height:150px;border-radius:50%;margin:16px auto;display:grid;place-items:center;text-align:center;background:color-mix(in srgb,var(--olive) 30%,transparent);font-family:Fraunces,serif;font-size:1.15rem;transition:transform 4s ease-in-out}
+.breath.in{transform:scale(1.35)}
+input[type=text],textarea{width:100%;font:inherit;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;margin:0 0 10px}
+textarea{min-height:90px;resize:vertical}
+.row{display:flex;gap:10px;justify-content:space-between;margin-top:14px}
+.entry{border-left:4px solid var(--terra);padding:4px 0 4px 14px;margin:0 0 20px}
+.entry time{color:var(--muted);font-size:.85rem}
+.entry ul{margin:.3em 0;padding-left:1.1em}
+.streak{font-family:Fraunces,serif;font-size:1.3rem;margin-bottom:16px;color:var(--olive)}
+@media (prefers-reduced-motion:reduce){.breath{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="fl" viewBox="-50 -50 100 100"><g fill="currentColor"><ellipse cx="0" cy="-27" rx="13" ry="22"/><ellipse cx="0" cy="-27" rx="13" ry="22" transform="rotate(72)"/><ellipse cx="0" cy="-27" rx="13" ry="22" transform="rotate(144)"/><ellipse cx="0" cy="-27" rx="13" ry="22" transform="rotate(216)"/><ellipse cx="0" cy="-27" rx="13" ry="22" transform="rotate(288)"/></g><circle r="10" fill="var(--core)"/></symbol>
+  <symbol id="sp" viewBox="0 0 130 36"><path d="M2 20 Q60 6 126 18" fill="none" stroke="currentColor" stroke-width="2"/><g fill="currentColor"><ellipse cx="28" cy="10" rx="12" ry="5" transform="rotate(-25 28 10)"/><ellipse cx="50" cy="28" rx="12" ry="5" transform="rotate(25 50 28)"/><ellipse cx="72" cy="8" rx="12" ry="5" transform="rotate(-25 72 8)"/><ellipse cx="94" cy="27" rx="12" ry="5" transform="rotate(25 94 27)"/><ellipse cx="116" cy="10" rx="10" ry="4.5" transform="rotate(-20 116 10)"/></g></symbol>
+</svg>
+<main>
+<svg class="fl corner c1" aria-hidden="true"><use href="#fl" width="100%" height="100%"/></svg>
+<svg class="fl corner c2" aria-hidden="true"><use href="#fl" width="100%" height="100%"/></svg>
+<svg class="fl corner c3" aria-hidden="true" style="color:var(--olive)"><use href="#fl" width="100%" height="100%"/></svg>
+<svg class="fl corner c4" aria-hidden="true"><use href="#fl" width="100%" height="100%"/></svg>
+
+<header class="hero">
+  <h1>O poder da gratidão</h1>
+  <p class="lead">Entenda o que ela faz por você e pratique, lendo ou ouvindo.</p>
+  <div class="divider" aria-hidden="true"><svg class="sprig"><use href="#sp" width="100%" height="100%"/></svg><svg class="fl"><use href="#fl" width="100%" height="100%"/></svg><svg class="sprig"><use href="#sp" width="100%" height="100%"/></svg></div>
+  <div class="audio">
+    <button id="stopAll" class="ghost">■ Parar áudio</button>
+    <label>Velocidade <input type="range" id="rate" min="0.7" max="1.3" step="0.1" value="0.9"></label>
+  </div>
+  <div class="hint" id="hint" hidden></div>
+</header>
+
+<nav role="tablist">
+  <button role="tab" aria-selected="true" data-tab="entender">Entender</button>
+  <button role="tab" aria-selected="false" data-tab="afirmar">Repetir</button>
+  <button role="tab" aria-selected="false" data-tab="praticar">Exercício</button>
+  <button role="tab" aria-selected="false" data-tab="diario">Diário</button>
+</nav>
+
+<section id="entender">
+  <button id="playAll" style="margin-bottom:14px">▶ Ouvir a explicação</button>
+  <div class="card" data-say><h3>Ela treina o olhar</h3><p>O cérebro dá mais atenção ao que está errado. A gratidão faz o contrário: ensina você a notar o que já está bom, mesmo nos dias difíceis. Com o tempo, vira hábito.</p><button class="ghost listen">🔊 Ouvir</button></div>
+  <div class="card" data-say><h3>Estudos associam gratidão a mais bem-estar</h3><p>Pesquisas com diários de gratidão, como as dos psicólogos Robert Emmons e Michael McCullough, indicam mais otimismo, melhor humor e, em alguns casos, sono melhor. Não substitui tratamento, mas é uma prática simples e com bons resultados.</p><button class="ghost listen">🔊 Ouvir</button></div>
+  <div class="card" data-say><h3>Ela aproxima as pessoas</h3><p>Agradecer de verdade faz o outro se sentir visto. Relações em que as pessoas se reconhecem costumam ser mais fortes e mais leves.</p><button class="ghost listen">🔊 Ouvir</button></div>
+  <div class="card" data-say><h3>Ela não nega a dor</h3><p>Ser grato não é fingir que está tudo bem. Você pode sentir cansaço ou tristeza e ainda assim reconhecer uma coisa boa do dia. As duas coisas cabem juntas.</p><button class="ghost listen">🔊 Ouvir</button></div>
+  <button id="goAfirmar">Praticar com afirmações</button>
+</section>
+
+<section id="afirmar" hidden>
+  <div class="opts">
+    <label>Eu sou <select id="gen"><option value="grato">grato</option><option value="grata">grata</option></select></label>
+    <label>Pausa para repetir <select id="pause"><option value="4">4 s</option><option value="6" selected>6 s</option><option value="9">9 s</option></select></label>
+  </div>
+  <div class="card phrase">
+    <svg class="fl" aria-hidden="true"><use href="#fl" width="100%" height="100%"/></svg>
+    <div class="txt" id="ptxt" aria-live="polite"></div>
+    <div class="count" id="pcount"></div>
+  </div>
+  <div class="ctrl">
+    <button class="ghost" id="pPrev" aria-label="Frase anterior">◀</button>
+    <button id="pAuto">▶ Ouvir e repetir comigo</button>
+    <button class="ghost" id="pNext" aria-label="Próxima frase">▶</button>
+  </div>
+  <div class="ctrl"><button class="ghost" id="pOne">🔊 Ouvir só esta frase</button></div>
+  <p class="note" style="text-align:center">Ouça cada frase e repita em voz alta, sentindo o que diz. No modo automático, o app lê e espera você repetir.</p>
+  <div class="card"><h3>Escreva a sua</h3><input type="text" id="own" placeholder="Sou grato por… (complete aqui)"><button class="ghost" id="addOwn">Adicionar à lista</button></div>
+</section>
+
+<section id="praticar" hidden>
+  <div class="steps" id="bars"></div>
+  <div class="card" id="stepBox"></div>
+  <div class="row"><button class="ghost" id="back">Voltar</button><button id="next">Continuar</button></div>
+</section>
+
+<section id="diario" hidden>
+  <div class="streak" id="streak"></div>
+  <div id="list"></div>
+  <p class="note">Suas anotações ficam apenas neste navegador e neste aparelho.</p>
+</section>
+</main>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* ---------- Áudio ---------- */
+const synth=window.speechSynthesis, ok=!!(synth&&window.SpeechSynthesisUtterance);
+let voice=null, run=0, heard=false, autoTimer=null, auto=false;
+function pickVoice(){if(!ok)return;const v=synth.getVoices();voice=v.find(x=>x.lang==='pt-BR')||v.find(x=>(x.lang||'').toLowerCase().startsWith('pt'))||null}
+if(ok){pickVoice();synth.onvoiceschanged=pickVoice}
+function showHint(t){const h=$('#hint');h.textContent=t;h.hidden=!t}
+if(!ok)showHint('Este navegador não oferece narração em áudio. Tente o Chrome ou o Safari atualizado. O conteúdo continua disponível em texto.');
+function resetButtons(){$$('.listen').forEach(b=>{b.dataset.on='0';b.textContent='🔊 Ouvir'});$('#pAuto').textContent='▶ Ouvir e repetir comigo'}
+function stop(){run++;auto=false;clearTimeout(autoTimer);if(ok)synth.cancel();resetButtons()}
+function speak(texts,done){
+  if(!ok){done&&done();return}
+  const my=++run; clearTimeout(autoTimer); if(synth.speaking||synth.pending)synth.cancel(); heard=false;
+  const parts=[].concat(texts).flatMap(t=>t.match(/[^.!?]+[.!?]*/g)||[t]).map(s=>s.trim()).filter(Boolean);
+  (()=>{ if(my!==run)return; try{synth.resume()}catch(e){}
+    (function n(){ if(my!==run)return; const t=parts.shift(); if(!t){done&&done();return}
+      const u=new SpeechSynthesisUtterance(t); u.lang='pt-BR'; u.rate=+$('#rate').value;
+      u.onstart=()=>{heard=true;showHint('')}; u.onend=n; u.onerror=ev=>{if(my===run){if(ev&&ev.error&&ev.error!=='interrupted'&&ev.error!=='canceled')showHint('O áudio foi bloqueado ('+ev.error+'). Toque de novo no botão. No Samsung, confira em Configurações > Gerenciamento geral > Idioma > Texto para fala se há voz em português.');n()}}; synth.speak(u)})();
+  })();
+  setTimeout(()=>{ if(my===run&&!heard)showHint('Não ouviu nada? Aumente o volume de mídia do aparelho e toque no botão de novo. No Samsung, confira em Configurações > Gerenciamento geral > Idioma > Texto para fala se há voz em português instalada. Se continuar mudo, tente abrir esta página no Chrome ou no Safari.')},3500);
+}
+$('#stopAll').onclick=stop;
+$('#playAll').onclick=()=>speak($$('#entender [data-say]').map(c=>c.querySelector('h3').textContent+'. '+c.querySelector('p').textContent));
+$$('.listen').forEach(b=>b.onclick=()=>{const was=b.dataset.on==='1';stop();if(!was){b.dataset.on='1';b.textContent='■ Parar';const c=b.parentElement;speak(c.querySelector('h3').textContent+'. '+c.querySelector('p').textContent,()=>{b.dataset.on='0';b.textContent='🔊 Ouvir'})}});
+
+/* ---------- Abas ---------- */
+function tab(n){stop();showHint('');$$('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===n));['entender','afirmar','praticar','diario'].forEach(s=>$('#'+s).hidden=s!==n);if(n==='diario')renderDiary();if(n==='praticar')renderStep();if(n==='afirmar')renderPhrase()}
+$$('nav button').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+$('#goAfirmar').onclick=()=>tab('afirmar');
+
+/* ---------- Afirmações ---------- */
+const base=['por ser quem eu sou','pelo ar que respiro','pela vida','pela família que tenho','pela minha saúde','pelo meu trabalho','pela casa que me acolhe todos os dias','pelos amigos que caminham comigo','pelo alimento na minha mesa','por mais um novo dia','pelo meu corpo, que me carrega todos os dias','pelas lições que os desafios me trazem','pelas pequenas alegrias de hoje','por tudo o que já tenho e por tudo o que ainda vem'];
+function loadOwn(){try{return JSON.parse(localStorage.getItem('gratidao:own')||'[]')}catch(e){return []}}
+let own=loadOwn(), idx=0;
+const list=()=>base.concat(own);
+const phrase=i=>'Sou '+$('#gen').value+' '+list()[i]+'.';
+function renderPhrase(){$('#ptxt').textContent=phrase(idx);$('#pcount').textContent=(idx+1)+' de '+list().length}
+$('#gen').onchange=()=>{stop();renderPhrase()};
+$('#pPrev').onclick=()=>{stop();idx=(idx-1+list().length)%list().length;renderPhrase()};
+$('#pNext').onclick=()=>{stop();idx=(idx+1)%list().length;renderPhrase()};
+$('#pOne').onclick=()=>{stop();speak(phrase(idx))};
+function runAuto(){
+  if(!auto)return; renderPhrase();
+  speak(phrase(idx),()=>{ if(!auto)return;
+    autoTimer=setTimeout(()=>{ if(!auto)return;
+      if(idx<list().length-1){idx++;runAuto()}
+      else{auto=false;$('#pAuto').textContent='▶ Ouvir e repetir comigo';speak('Respire fundo. Você terminou. Que a gratidão acompanhe o seu dia.');idx=0;renderPhrase()}
+    },(+$('#pause').value)*1000)});
+}
+$('#pAuto').onclick=()=>{ if(auto){stop();return} stop();auto=true;$('#pAuto').textContent='■ Parar';runAuto()};
+$('#addOwn').onclick=()=>{let t=$('#own').value.trim().replace(/^sou\s+grat[oa]\s+/i,'');if(!t)return;own.push(t);try{localStorage.setItem('gratidao:own',JSON.stringify(own))}catch(e){}$('#own').value='';idx=list().length-1;renderPhrase()};
+
+/* ---------- Exercício ---------- */
+let step=0; const data={items:['','',''],why:'',who:'',msg:''}; let breathTimer=null;
+const said=[
+ 'Passo um. Respire. Inspire pelo nariz por quatro segundos, e solte o ar devagar por quatro segundos. Repita três vezes, sem pressa.',
+ 'Passo dois. Pense no seu dia. Escreva três coisas boas que aconteceram, por menores que sejam. Um café quente, uma mensagem, um minuto de silêncio.',
+ 'Passo três. Escolha uma delas. Por que isso aconteceu? Qual foi a sua parte, ou a de outra pessoa? E como você se sentiu?',
+ 'Passo quatro. Existe alguém a quem você é grato hoje? Escreva uma mensagem curta de agradecimento. Você pode enviar agora ou guardar para depois.',
+ 'Pronto. Salve o seu momento de gratidão no diário. Amanhã, repita. Três minutos por dia já formam um hábito.'];
+function renderStep(){
+  clearInterval(breathTimer);
+  $('#bars').innerHTML=said.map((_,i)=>`<i class="${i<=step?'on':''}"></i>`).join('');
+  let h='';
+  if(step===0)h=`<h3>Respire por um minuto</h3><p>Chegue ao momento presente antes de escrever.</p><div class="breath" id="br">Pronto?</div><div style="text-align:center"><button class="ghost" id="startBr">Iniciar respiração</button></div>`;
+  if(step===1)h=`<h3>Três coisas boas de hoje</h3><p>Seja simples e específico.</p>${[0,1,2].map(i=>`<input type="text" data-i="${i}" placeholder="${i+1}. Algo bom de hoje" value="${esc(data.items[i])}">`).join('')}`;
+  if(step===2)h=`<h3>Por que isso foi bom?</h3><p>Escolha uma das três e conte por que importou para você.</p><textarea id="why" placeholder="Isso foi bom porque…">${esc(data.why)}</textarea>`;
+  if(step===3)h=`<h3>Agradeça a alguém</h3><p>Opcional, mas é o passo mais poderoso.</p><input type="text" id="who" placeholder="Para quem?" value="${esc(data.who)}"><textarea id="msg" placeholder="Obrigado por…">${esc(data.msg)}</textarea><p class="note">Copie a mensagem e envie pelo app que preferir.</p>`;
+  if(step===4)h=`<h3>Tudo pronto</h3><p>Salve este momento no seu diário e volte amanhã.</p><button id="save">Salvar no diário</button>`;
+  $('#stepBox').innerHTML=h+`<p style="margin-top:14px"><button class="ghost" id="sayStep">🔊 Ouvir instrução</button></p>`;
+  $('#sayStep').onclick=()=>{stop();speak(said[step])};
+  $$('#stepBox input[data-i]').forEach(e=>e.oninput=()=>data.items[+e.dataset.i]=e.value);
+  if($('#why'))$('#why').oninput=e=>data.why=e.target.value;
+  if($('#who'))$('#who').oninput=e=>data.who=e.target.value;
+  if($('#msg'))$('#msg').oninput=e=>data.msg=e.target.value;
+  if($('#startBr'))$('#startBr').onclick=breathe;
+  if($('#save'))$('#save').onclick=save;
+  $('#back').style.visibility=step?'visible':'hidden';
+  $('#next').style.display=step<4?'':'none';
+}
+function breathe(){const el=$('#br');let n=0,inh=true;clearInterval(breathTimer);
+  const tick=()=>{if(n>=6){clearInterval(breathTimer);el.classList.remove('in');el.textContent='Muito bem';return}el.classList.toggle('in',inh);el.textContent=inh?'Inspire':'Solte';inh=!inh;n++};
+  tick();breathTimer=setInterval(tick,4000)}
+$('#next').onclick=()=>{stop();if(step<4){step++;renderStep()}};
+$('#back').onclick=()=>{stop();if(step>0){step--;renderStep()}};
+
+/* ---------- Diário ---------- */
+function load(){try{return JSON.parse(localStorage.getItem('gratidao:entries')||'[]')}catch(e){return []}}
+let mem=[];
+function save(){
+  const items=data.items.filter(x=>x.trim());
+  if(!items.length){$('#stepBox').insertAdjacentHTML('afterbegin','<p class="hint">Escreva pelo menos uma coisa boa no passo 2 para salvar.</p>');return}
+  const e={d:new Date().toISOString(),items,why:data.why,who:data.who};
+  const all=load();all.unshift(e);let saved=true;try{localStorage.setItem('gratidao:entries',JSON.stringify(all))}catch(x){saved=false}
+  if(!saved)mem.unshift(e);
+  data.items=['','',''];data.why=data.who=data.msg='';step=0;tab('diario');
+}
+const dayKey=iso=>{const d=new Date(iso);return d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate()};
+function renderDiary(){
+  const all=mem.concat(load()), days=[...new Set(all.map(e=>dayKey(e.d)))];
+  let streak=0;const c=new Date();if(!days.includes(dayKey(c)))c.setDate(c.getDate()-1);
+  while(days.includes(dayKey(c))){streak++;c.setDate(c.getDate()-1)}
+  $('#streak').textContent=all.length?`${streak} ${streak===1?'dia seguido':'dias seguidos'} de gratidão`:'';
+  $('#list').innerHTML=all.length?all.map(e=>`<div class="entry"><time>${new Date(e.d).toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})}</time><ul>${e.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>${e.why?`<p>${esc(e.why)}</p>`:''}</div>`).join(''):'<p>Seu diário está vazio. Faça o exercício e ele aparece aqui.</p>';
+}
+renderPhrase();
+</script>
+</body>
+</html>
